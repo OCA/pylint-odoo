@@ -666,7 +666,7 @@ class OdooAddons(OdooBaseChecker, BaseChecker):
                 "type": "csv",
                 "metavar": "<comma separated values>",
                 "default": DFTL_NO_MISSING_RETURN,
-                "help": "List of valid missing return method names, " "separated by a comma.",
+                "help": "List of valid missing return method names, separated by a comma.",
             },
         ),
         (
