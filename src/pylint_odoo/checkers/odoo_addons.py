@@ -422,8 +422,8 @@ DFTL_METHOD_REQUIRED_SUPER = [
     "unlink",
     "write",
 ]
-# The subset only ever overridden on a model. The rest belong to test cases,
-# whose bases cannot be recognised without importing Odoo, so they are exempt.
+# The subset only ever overridden on a model, so they are reported on models only. The rest belong to
+# test cases, whose bases cannot be recognised without importing Odoo, so they are reported on any class.
 MODEL_METHODS_REQUIRED_SUPER = frozenset(
     {
         "copy",
@@ -1728,10 +1728,12 @@ class OdooAddons(OdooBaseChecker, BaseChecker):
         if node.name not in self.linter.config.method_required_super:
             return False
         if node.name in MODEL_METHODS_REQUIRED_SUPER:
-            try:
-                if not self.get_odoo_models_class(node.parent):
-                    return False
-            except AttributeError:
+            # visit_functiondef only sends methods, so the frame is always the class, even under an "if".
+            # ancestors() only yields the bases astroid can infer, the local ones since Odoo is not importable
+            # here, so every class of the chain is still recognised by its own odoo import.
+            klass = node.parent.frame()
+            classes = itertools.chain([klass], klass.ancestors())
+            if not any(self.get_odoo_models_class(base) for base in classes):
                 return False
         return not any(
             isinstance(call.func, nodes.Name) and call.func.name == "super"

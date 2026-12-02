@@ -98,6 +98,22 @@ class ModelMissingSuper(models.Model):
         pass
 
 
+class ModelMissingSuperIndirect(ModelMissingSuper):
+    # Reported too, the model base is reached through a local class.
+    def create(self):
+        # Missing super()
+        pass
+
+
+class ModelMissingSuperConditional(models.Model):
+    # Reported too, a method defined under an "if" still belongs to the model.
+    if True:
+
+        def write(self):
+            # Missing super()
+            pass
+
+
 class Response(object):
     # Not a model: a "read" method here does not require super
     def read(self):
