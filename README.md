@@ -329,9 +329,9 @@ Checks valid only for odoo <= 13.0
 
  * method-required-super
 
+    - https://github.com/OCA/pylint-odoo/blob/v10.0.12/testing/resources/test_repo/broken_module/pylint_oca_broken.py#L103 Missing `super` call in "create" method.
+    - https://github.com/OCA/pylint-odoo/blob/v10.0.12/testing/resources/test_repo/broken_module/pylint_oca_broken.py#L112 Missing `super` call in "write" method.
     - https://github.com/OCA/pylint-odoo/blob/v10.0.12/testing/resources/test_repo/broken_module/pylint_oca_broken.py#L61 Missing `super` call in "setUp" method.
-    - https://github.com/OCA/pylint-odoo/blob/v10.0.12/testing/resources/test_repo/broken_module/pylint_oca_broken.py#L65 Missing `super` call in "tearDown" method.
-    - https://github.com/OCA/pylint-odoo/blob/v10.0.12/testing/resources/test_repo/broken_module/pylint_oca_broken.py#L76 Missing `super` call in "copy" method.
 
  * method-search
 
@@ -492,7 +492,7 @@ Checks valid only for odoo <= 13.0
 
  * use-vim-comment
 
-    - https://github.com/OCA/pylint-odoo/blob/v10.0.12/testing/resources/test_repo/broken_module/pylint_oca_broken.py#L142 Use of vim comment
+    - https://github.com/OCA/pylint-odoo/blob/v10.0.12/testing/resources/test_repo/broken_module/pylint_oca_broken.py#L158 Use of vim comment
 
  * website-manifest-key-not-valid-uri
 

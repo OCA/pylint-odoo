@@ -72,7 +72,7 @@ EXPECTED_ERRORS = {
     "manifest-version-format": 3,
     "method-compute": 2,
     "method-inverse": 2,
-    "method-required-super": 8,
+    "method-required-super": 10,
     "method-search": 2,
     "missing-odoo-file-app": 1,
     "missing-readme": 1,
