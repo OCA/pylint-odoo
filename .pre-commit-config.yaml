@@ -21,7 +21,7 @@ default_language_version:
   node: "22.9.0"
 repos:
   - repo: https://github.com/myint/autoflake
-    rev: v2.3.3
+    rev: v2.4.0
     hooks:
       - id: autoflake
         args:
@@ -32,7 +32,7 @@ repos:
           - --remove-duplicate-keys
           - --remove-unused-variables
   - repo: https://github.com/psf/black
-    rev: 26.5.1
+    rev: 26.12.0
     hooks:
       - id: black
   - repo: local
@@ -42,9 +42,9 @@ repos:
         entry: prettier
         language: node
         additional_dependencies:
-          - "prettier@3.8.4"
+          - "prettier@3.10.2"
           - "@prettier/plugin-xml@3.4.2"
-          - "prettier-plugin-toml@2.0.6"
+          - "prettier-plugin-toml@4.1.0"
         args:
           - --config=.prettierrc.cjs
           - --write
@@ -70,12 +70,12 @@ repos:
       - id: mixed-line-ending
         args: ["--fix=lf"]
   - repo: https://github.com/asottile/pyupgrade
-    rev: v3.21.2
+    rev: v3.22.0
     hooks:
       - id: pyupgrade
         args: ["--keep-percent-format"]
   - repo: https://github.com/PyCQA/isort
-    rev: 8.0.0
+    rev: 9.0.2
     hooks:
       - id: isort
         name: isort except __init__.py
@@ -83,12 +83,12 @@ repos:
           - --settings=.
         exclude: /__init__\.py$
   - repo: https://github.com/PyCQA/flake8
-    rev: 7.3.0
+    rev: 7.5.0
     hooks:
       - id: flake8
         name: flake8
-        additional_dependencies: ["flake8-bugbear==25.11.29"]
+        additional_dependencies: ["flake8-bugbear==26.12.10"]
   - repo: https://github.com/PyCQA/pylint
-    rev: v4.0.6
+    rev: v4.2.0
     hooks:
       - id: pylint

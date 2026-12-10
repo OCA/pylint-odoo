@@ -511,11 +511,11 @@ Use extra parameters to change the test behaviour
 
 e.g. particular python version
 
-    tox -e py310
+    tox -e py311
 
 e.g. particular unittest method
 
-    tox -e py310 -- -k test_20_expected_errors
+    tox -e py311 -- -k test_20_expected_errors
 
 e.g. all the tests at the same time in parallel
 
