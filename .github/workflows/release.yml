@@ -37,9 +37,9 @@ jobs:
         # "pbr" generates the ChangeLog from the full history
         fetch-depth: 0
 
-    - uses: actions/setup-python@v6
+    - uses: actions/setup-python@v7
       with:
-        python-version: '3.14'
+        python-version: '3.x'
         cache: 'pip'
 
     - name: install dependencies
@@ -52,7 +52,7 @@ jobs:
         set -euo pipefail
         head_subject=$(git log -1 --format=%s)
         # Do not bump twice in a row. The previous bump could come from another run
-        # of this workflow or from a "bump2version" run in a laptop, both of them
+        # of this workflow or from a "bump-my-version" run in a laptop, both of them
         # leave the release commit as the last commit of "main"
         if [ "${head_subject#Bump version:}" != "$head_subject" ]; then
           echo "::error::Nothing to release, the last commit of main is already a release: ${head_subject}"
@@ -60,7 +60,7 @@ jobs:
         fi
 
     # Same checks the tag will run, but before creating the release, so a broken
-    # build never becomes a published version. It also dry-runs bump2version to
+    # build never becomes a published version. It also dry-runs bump-my-version to
     # confirm the search patterns still match the files to patch
     - name: Validate the release
       run: tox -e build -v
@@ -74,7 +74,7 @@ jobs:
         set -euo pipefail
         git config user.name "${{ github.actor }}"
         git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
-        bump2version "${{ inputs.part }}" --no-sign-tags --verbose
+        bump-my-version bump "${{ inputs.part }}" --no-sign-tags --verbose
         git push origin main --tags
         # After the bump the version in the config file is already the new one
         new_version=$(sed -n 's/^current_version = //p' .bumpversion.cfg)

@@ -1,5 +1,5 @@
 build
-bump2version
+bump-my-version
 coverage
 pbr
 pre-commit
