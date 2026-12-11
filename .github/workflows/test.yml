@@ -21,20 +21,22 @@ jobs:
   test:
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
+    # The prerelease is experimental: a dependency that does not install on it yet must not turn the run red
+    continue-on-error: ${{ matrix.python == '3.16-dev' }}
     strategy:
       fail-fast: false
       matrix:
-        python: ['3.11', '3.12', '3.13', '3.14', '3.15-dev']
+        python: ['3.11', '3.12', '3.13', '3.14', '3.x', '3.16-dev']
         os: [ubuntu-latest, windows-latest, macos-latest]
         tox_env: [py-multi]
         include:
-          - python: '3.14'
+          - python: '3.x'
             os: ubuntu-latest
             tox_env: 'lint'
-          - python: '3.14'
+          - python: '3.x'
             os: ubuntu-latest
             tox_env: 'update-readme'
-          - python: '3.14'
+          - python: '3.x'
             os: ubuntu-latest
             tox_env: 'build'
 
@@ -56,6 +58,7 @@ jobs:
       with:
         python-version: ${{ matrix.python }}
         architecture: 'x64'
+        allow-prereleases: true
         cache: 'pip'
     - name: install dependencies
       run: |
