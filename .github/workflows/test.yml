@@ -13,6 +13,14 @@ on:
   # workflow, but "workflow_dispatch" is the documented exception to that rule
   workflow_dispatch:
 
+# A new push to a pull request or to main cancels the run still going for the previous
+# one. A tag run (the PyPI build and publish) is never cancelled: a cancelled publish is
+# exactly what has to be avoided. The group is per ref, so a tag and the main commit it
+# was cut from do not share one.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
 env:
   CACHE_VERSION: 1
   PRE_COMMIT_CACHE: ~/.cache/pre-commit
