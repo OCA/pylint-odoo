@@ -75,7 +75,7 @@ jobs:
         pip list --format=freeze
     - name: Test
       run: tox -e ${{ matrix.tox_env }} -v
-    # Publishes both the tags pushed from a checkout, e.g. "bump2version" run in a
+    # Publishes both the tags pushed from a checkout, e.g. "bump-my-version" run in a
     # laptop, and the ones dispatched by the "release" workflow. The latter are not
     # GPG signed since no key is available in the runner.
     # Only the ref is checked, not the event, so the dispatched runs publish too
